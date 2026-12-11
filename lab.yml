@@ -1,0 +1,19 @@
+# LAB-ONLY. No containers needed to reproduce the adjudication PoC -- it is a
+# pure-stdlib script over a fixture registry. Setup:
+#
+#   python -m venv osint-lab && . osint-lab/bin/activate   (optional; no deps)
+#   create registry.csv exactly like the fixture below, or use it as-is:
+#
+#   docker compose -f osint-methodology-notes-lab.yml run --rm adjudicate
+#
+# The fixture deliberately contains one same-name collision row and two
+# expired rows so the output shows every verdict class.
+services:
+  adjudicate:
+    image: python:3.12-alpine
+    working_dir: /work
+    volumes:
+      - ../v5-poc/osint-methodology-notes-poc.py:/work/poc.py:ro
+      - ./osint-methodology-notes-fixture/registry.csv:/work/registry.csv:ro
+    # One-shot: adjudicate the fixture registry.
+    command: python /work/poc.py /work/registry.csv
