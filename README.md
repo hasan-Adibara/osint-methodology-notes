@@ -137,13 +137,13 @@ v5-lab/osint-methodology-notes-lab.yml runs the script over a five-row fixture r
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
 
-## The senior layer
+## Past the basics
 
-### Where it breaks at scale
+### Where the method runs out
 Collection workflow is the known craft; the senior surface is *asset-graph integrity* — the recon graph's value is destroyed by contamination (same-named companies, keyword collisions, abandoned infrastructure that shares a brand), and the senior discipline is attribution-verified expansion: every node in the graph carries its evidence chain and its confidence level. At scale, an unvetted recon graph is worse than none, because it produces findings against companies that are not the client.
 
-### The advanced variant
+### The deeper cut
 Two disciplines past collection: *the identity-fabric mapping* (the IdP estate — Entra, Okta, the ADFS fossil — mapped from public signals, because the authentication perimeter is the engagement's center of gravity and the public record reveals its shape), and *the breach-correlation layer* (credential exposure tied to the actual client domains with date and source confidence, feeding the phishing and password-attack planning within ROE). The advanced artifact is the graph with confidence labels — and the honesty to show the client what their public record tells an attacker about them, which is often the most persuasive slide in the readout.
 
-### The hand-off
+### Where it chains
 The de-contamination method and confidence discipline pair with `recon-automation`; the attack planning that consumes the graph is `redteam-operational-notes` and `social-engineering-assessment`; the namespace takeovers feed `dns-security-assessment`.
